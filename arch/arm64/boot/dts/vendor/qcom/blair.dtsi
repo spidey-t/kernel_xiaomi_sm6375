@@ -3859,9 +3859,9 @@
 
 			q6-hvx-cx-cdev0 {
 				trip = <&q6_hvx_cx_mon>;
-				/* throttle to 390000000Hz */
-				cooling-device = <&msm_gpu (THERMAL_MAX_LIMIT-1)
-							(THERMAL_MAX_LIMIT-1)>;
+				/* throttle to 650000000Hz */
+				cooling-device = <&msm_gpu (THERMAL_MAX_LIMIT-3)
+							(THERMAL_MAX_LIMIT-3)>;
 			};
 
 			q6-hvx-cx-cdev1 {
