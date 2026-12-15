@@ -41,6 +41,10 @@
 
 #define CAM_FLASH_PIPELINE_DELAY 1
 
+/* Torch current register and range of the I2C flash driver IC (LM36011/KTD2691) */
+#define CAM_FLASH_TORCH_CURRENT_REG   0x04
+#define CAM_FLASH_TORCH_STRENGTH_MAX  127
+
 #define FLASH_DRIVER_I2C "i2c_flash"
 
 #define CAM_FLASH_PACKET_OPCODE_INIT                 0
@@ -222,6 +226,7 @@ struct cam_flash_ctrl {
 	uint32_t                            last_flush_req;
 	uint32_t                            streamoff_count;
 	int32_t                             apply_streamoff;
+	int32_t                             torch_strength_override;
 };
 
 int cam_flash_pmic_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg);
