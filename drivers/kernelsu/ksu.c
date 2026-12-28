@@ -20,6 +20,11 @@
 
 #include "kernel_includes.h"
 
+#ifdef CONFIG_KSU_SUSFS
+#include <linux/workqueue.h>
+#include <linux/susfs.h>
+#endif
+
 // selinux includes
 #include "avc_ss.h"
 #include "objsec.h"
@@ -259,6 +264,10 @@ static int __init kernelsu_init(void)
 		pr_err("prepare cred failed!\n");
 		return -ENOSYS;
 	}
+
+#ifdef CONFIG_KSU_SUSFS
+	susfs_init();
+#endif
 
 #ifdef KSU_CAN_USE_MODULE_BLACKLIST
 	ksu_module_blacklist_init(); // Block modules early, before vendor modules are loaded in second stage.
